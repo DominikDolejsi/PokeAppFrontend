@@ -77,7 +77,8 @@ const onScroll = (event: any) => {
   z-index: 2;
   display: grid;
   grid-template-rows: auto;
-  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
   background: var(--pokedex-red);
   padding-block: 0.5rem;
   padding-inline: 2.5vw;
@@ -93,7 +94,7 @@ const onScroll = (event: any) => {
   text-align: center;
 
   background: var(--light-grey);
-  width: 5rem;
+  width: min(20vw, 5rem);
   border: solid black 1px;
   border-radius: 0.5rem;
   cursor: pointer;
@@ -104,7 +105,7 @@ const onScroll = (event: any) => {
   grid-column: 2 / 3;
   grid-row: 1 / 2;
   max-height: 1lh;
-  max-width: 70vw;
+  width: 70vw;
 }
 
 .gridContainer {
@@ -112,6 +113,7 @@ const onScroll = (event: any) => {
   grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
   padding-inline: 2.5vw;
   padding-top: 0.5rem;
-  gap: 0.25rem;
+  justify-items: center;
+  justify-content: space-between;
 }
 </style>
