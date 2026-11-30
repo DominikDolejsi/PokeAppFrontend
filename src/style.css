@@ -191,17 +191,13 @@ h6 {
   --unknown-tr: rgba(183 246 132 / 60%);
   --male-tr: rgba(0 113 189 / 60%);
   --female-tr: rgba(237 30 121 / 60%);
-  --gendered-tr: linear-gradient(
-    to left,
-    var(--male-tr),
-    var(--female-tr)
-  );
+  --gendered-tr: linear-gradient(to left, var(--male-tr), var(--female-tr));
 
   /*Font sizes*/
   --fs-xl: clamp(1.5rem, 8vw, 2.5rem);
   --fs-large: 1.5rem;
   --fs-medium: clamp(1rem, 4vw, 1.25rem);
-  --fs-small: 0.75rem;
+  --fs-small: clamp(0.75rem, 4vw, 1rem);
 }
 
 /*@media (max-width: 25rem) {

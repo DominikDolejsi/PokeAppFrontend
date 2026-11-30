@@ -41,18 +41,20 @@
 
 .topBarBorder {
   width: 100%;
-  height: 6rem;
+  height: clamp(72px, 36vw, 96px);
   background: black;
   grid-column: 1 / 2;
   grid-row: 1 / 2;
 
-  --r: 1.5rem;
-  --s: 2rem;
+  --t: clamp(12px, 6vw, 16px);
+  --r: calc(1.5 * var(--t));
+  --s: calc(2 * var(--t));
+  --slide-ratio: calc(2 * var(--s) + clamp(32px, 16vw, 64px) + 1px);
   clip-path: shape(
     from 0 0,
     line to 100% 0,
-    line to 100% calc(50% + 0.1rem),
-    line to calc(40% + 0.1rem) calc(50% + 0.1rem),
+    line to 100% calc(50% + 1px),
+    line to var(--slide-ratio) calc(50% + 1px),
     curve by calc(-1 * var(--s)) var(--r) with calc(-0.8 * var(--s))
       calc(0.2 * var(--r)),
     curve by calc(-1 * var(--s)) var(--r) with calc(-0.2 * var(--s))
@@ -62,21 +64,23 @@
 }
 
 .topBar {
-  width: calc(100% - 0.2rem);
-  height: calc(6rem - 0.2rem);
+  width: calc(100% - 2px);
+  height: calc(clamp(72px, 36vw, 96px) - 2px);
   align-self: center;
   justify-self: center;
   background: var(--pokedex-red);
   grid-column: 1 / 2;
   grid-row: 1 / 2;
 
-  --r: 1.5rem;
-  --s: 2rem;
+  --t: clamp(12px, 6vw, 16px);
+  --r: calc(1.5 * var(--t));
+  --s: calc(2 * var(--t));
+  --slide-ratio: calc(2 * var(--s) + clamp(32px, 16vw, 64px));
   clip-path: shape(
     from 0 0,
     line to 100% 0,
     line to 100% 50%,
-    line to 40% 50%,
+    line to var(--slide-ratio) 50%,
     curve by calc(-1 * var(--s)) var(--r) with calc(-0.8 * var(--s))
       calc(0.2 * var(--r)),
     curve by calc(-1 * var(--s)) var(--r) with calc(-0.2 * var(--s))
@@ -92,13 +96,15 @@
   grid-column: 1 / 2;
   grid-row: 1 / 4;
   justify-self: start;
-  padding-left: 0.75rem;
+  align-self: start;
+  padding-left: min(4vw, 12px);
+  padding-top: min(4vw, 12px);
 }
 
 .outerCircle {
   background: white;
-  width: 4.5rem;
-  height: 4.5rem;
+  width: calc(min(64px, 20vw) + 8px);
+  height: calc(min(64px, 20vw) + 8px);
   grid-column: 1 / 2;
   grid-row: 1 / 2;
   align-self: center;
@@ -110,8 +116,8 @@
 
 .innerCircle {
   background: turquoise;
-  width: 4rem;
-  height: 4rem;
+  width: min(64px, 20vw);
+  height: min(64px, 20vw);
   grid-column: 1 / 2;
   grid-row: 1 / 2;
   align-self: center;
@@ -124,12 +130,14 @@
 
 .whiteDot {
   background: white;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: min(24px, 8vw);
+  height: min(24px, 8vw);
   grid-column: 1 / 2;
   grid-row: 1 / 2;
-  margin-top: 1.5rem;
-  margin-left: 0.75rem;
+  align-self: center;
+  justify-self: center;
+  margin-top: -35%;
+  margin-left: -25%;
   z-index: 1;
   border-radius: 100%;
   filter: blur(4px);
@@ -138,19 +146,18 @@
 .miniLed {
   background: white;
   display: grid;
-  grid-column: auto auto auto;
   grid-column: 1 / 2;
   grid-row: 1 / 2;
   justify-content: start;
-  gap: 0.5rem;
-  padding-top: 0.5rem;
-  padding-left: 6rem;
+  gap: 8px;
+  padding-top: 8px;
+  padding-left: clamp(64px, 32vw, 96px);
 }
 
 .miniLed > div {
   grid-row: 1 / 2;
-  width: 1rem;
-  height: 1rem;
+  width: min(16px, 4vw);
+  height: min(16px, 4vw);
   border-radius: 100%;
   z-index: 1;
   box-shadow: inset #00000025 -0.1rem -0.15rem 0 0.1rem;

@@ -74,10 +74,11 @@ const expand = () => {
 }
 
 .background {
+  --size: calc(clamp(32px, 14vw, 64px) + 4px);
   display: grid;
-  width: 68px;
-  height: 68px;
-  border-radius: 68px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: var(--size);
   transition: width 0.5s ease;
   transition-delay: 0.25s;
   overflow: clip;
@@ -103,10 +104,11 @@ const expand = () => {
 }
 
 .icon {
+  --size: clamp(32px, 14vw, 64px);
   position: absolute;
-  width: 64px;
-  height: 64px;
-  border-radius: 64px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: var(--size);
   margin: 2px;
 }
 </style>

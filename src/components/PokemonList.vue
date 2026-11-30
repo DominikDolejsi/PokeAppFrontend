@@ -200,7 +200,7 @@ watch(
   grid-template-columns: 1fr 1.5rem minmax(0, 475px) 1.5rem 1fr;
   grid-template-rows: auto auto auto auto auto auto auto 6rem;
   margin-inline: 2.5vw;
-  margin-top: 3.5rem;
+  margin-top: clamp(36px, 18vw, 56px);
 }
 
 .nameArea {
@@ -230,15 +230,14 @@ watch(
 .name {
   font-size: var(--fs-xl);
   font-weight: bold;
-  max-width: 70vw;
+  max-width: 100vw;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .category {
   font-size: var(--fs-medium);
-  max-width: 60vw;
+  max-width: 55vw;
   margin-top: -0.5rem;
   white-space: nowrap;
   overflow: hidden;

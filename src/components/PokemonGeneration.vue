@@ -10,9 +10,9 @@ const { generation } = defineProps<{ generation: number }>();
 
 <style lang="css" scoped>
 .container {
-  font-size: var(--fs-medium);
-  border-radius: 1rem;
+  font-size: var(--fs-small);
+  border-radius: 64px;
   border: 1px solid black;
-  padding-inline: 0.5rem;
+  padding-inline: clamp(0.25rem, 2vw, 0.5rem);
 }
 </style>
