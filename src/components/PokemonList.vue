@@ -25,6 +25,9 @@ const { pokemonData, pokemonEntries, selectedEntryIndex, pageName } =
     pageName: string;
   }>();
 
+const viewWidth = window.innerWidth;
+const viewHeigth = window.innerHeight;
+
 const selectedPokemonIndex = computed<number>(() => {
   return pokemonEntries[selectedEntryIndex].index;
 });
@@ -123,17 +126,23 @@ watch(
       </div>
     </div>
     <div class="bottomBar">
-      <PokemonFlavorText :text="selectedPokemon.flavor_text[0]" />
-      <PokemonFlavorText :text="selectedPokemon.flavor_text[1]" />
+      <PokemonFlavorText
+        v-for="text in selectedPokemon.flavor_text"
+        :text="text"
+      />
+    </div>
+    <div class="debug">
+      <p>{{ "Width: " + viewWidth }}</p>
+      <p>{{ "Heigth: " + viewHeigth }}</p>
     </div>
   </div>
   <div class="actionBar">
     <button disabled>Menu</button>
     <RouterLink :to="{ name: pageName, params: { index: prevIndex } }"
-      >Prev</RouterLink
+      ><</RouterLink
     >
     <RouterLink :to="{ name: pageName, params: { index: nextIndex } }"
-      >Next</RouterLink
+      >></RouterLink
     >
     <button disabled>Add</button>
   </div>
@@ -172,7 +181,7 @@ watch(
   }
 
   a:focus {
-    border: none;
+    /*border: none;*/
   }
 
   button {
@@ -221,11 +230,19 @@ watch(
 .name {
   font-size: var(--fs-xl);
   font-weight: bold;
+  max-width: 70vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .category {
   font-size: var(--fs-medium);
+  max-width: 60vw;
   margin-top: -0.5rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .formContainer {
@@ -307,5 +324,10 @@ watch(
   display: grid;
   gap: 1rem;
   justify-self: center;
+}
+
+.debug {
+  grid-row: 7 / 7;
+  grid-column: 2 / 5;
 }
 </style>
