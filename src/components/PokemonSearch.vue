@@ -21,16 +21,16 @@ const testEntries = ref<PokemonDB[]>(
 );
 
 onMounted(() => {
-  addEventListener("scroll", onScroll);
+  window.addEventListener("scroll", onScroll);
 });
 
 onUnmounted(() => {
-  removeEventListener("scroll", onScroll);
+  window.removeEventListener("scroll", onScroll);
 });
 
 const onScroll = (event: any) => {
-  const lastknownPosition = window.scrollY;
-  const maxScroll = window.scrollMaxY;
+  const lastknownPosition = window.scrollY + window.innerHeight;
+  const maxScroll = document.body.scrollHeight;
   const scrollPercantage = lastknownPosition / maxScroll;
   const closeToScrollEnd = scrollPercantage > 0.7;
   const scrollDirectionDown = windowScroll < lastknownPosition;
