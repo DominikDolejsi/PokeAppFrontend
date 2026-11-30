@@ -24,7 +24,7 @@ export const preloadTypeIcons = (iconStyle: TypeIconStyle) => {
 };
 
 export const preloadGenderIcons = (white: boolean) => {
-  for (const gender in GENDER_TO_STRING) {
+  for (const gender of Object.values(GENDER_TO_STRING)) {
     preloadImage(getGenderIconSrc(gender, white));
   }
 };

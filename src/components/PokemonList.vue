@@ -113,11 +113,8 @@ watch(
     <div class="imageBar">
       <div class="types">
         <PokemonType
-          :type="selectedPokemon.type[0]"
-          :iconStyle="TYPE_ICON_STYLE.go"
-        />
-        <PokemonType
-          :type="selectedPokemon.type[1]"
+          v-for="type in selectedPokemon.type"
+          :type="type"
           :iconStyle="TYPE_ICON_STYLE.go"
         />
       </div>
@@ -125,7 +122,6 @@ watch(
         <PokemonGender :gender="selectedPokemon.gender" />
       </div>
     </div>
-
     <div class="bottomBar">
       <PokemonFlavorText :text="selectedPokemon.flavor_text[0]" />
       <PokemonFlavorText :text="selectedPokemon.flavor_text[1]" />

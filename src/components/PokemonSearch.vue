@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { useRoute, useRouter } from "vue-router";
+import { useRouter } from "vue-router";
 import { PokemonDB } from "../api/apiTypes";
 import { getArtworkSrc } from "../utils";
 import PokemonThumbnail from "./PokemonThumbnail.vue";
-import { computed, defineProps } from "vue";
+import { defineProps, onMounted, ref, onUnmounted } from "vue";
 
 const { pokemonData, pokemonEntries, pageName } = defineProps<{
   pokemonData: PokemonDB[];
@@ -13,33 +13,59 @@ const { pokemonData, pokemonEntries, pageName } = defineProps<{
 
 const router = useRouter();
 
-const testEntries = computed<PokemonDB[]>(() => {
-  // I cant hold all of them
-  // Maybe render specific amount first that safe to show
-  // than based on scrollbar smoothly push new
-  // pokemon into array see how it renders ???
-  // I think I will need to research iage optimization never the less
+let windowScroll = 0;
+let shownPokemonAmount = 72;
+let ticking = false;
+const testEntries = ref<PokemonDB[]>(
+  pokemonEntries.slice(0, shownPokemonAmount),
+);
 
-  return pokemonEntries.slice(0, -1);
+onMounted(() => {
+  addEventListener("scroll", onScroll);
 });
+
+onUnmounted(() => {
+  removeEventListener("scroll", onScroll);
+});
+
+const onScroll = (event: any) => {
+  const lastknownPosition = window.scrollY;
+  const maxScroll = window.scrollMaxY;
+  const scrollPercantage = lastknownPosition / maxScroll;
+  const closeToScrollEnd = scrollPercantage > 0.7;
+  const scrollDirectionDown = windowScroll < lastknownPosition;
+  windowScroll = lastknownPosition;
+
+  if (scrollDirectionDown && closeToScrollEnd) {
+    if (!ticking) {
+      setTimeout(() => {
+        shownPokemonAmount += 24;
+        testEntries.value.push(
+          ...pokemonEntries.slice(shownPokemonAmount - 24, shownPokemonAmount),
+        );
+        ticking = false;
+      }, 100);
+    }
+
+    ticking = true;
+  }
+};
 </script>
 
 <template>
   <div class="searchContainer">
     <div class="searchBar">
-      <Button class="backButton" @click="router.go(-1)">Back</Button>
+      <button class="backButton" @click="router.go(-1)">Back</button>
       <input class="searchInput" />
     </div>
-
     <div class="gridContainer">
-      <div v-for="pokemon in testEntries">
-        <PokemonThumbnail
-          :pageName="pageName"
-          :index="pokemon.index"
-          :src="getArtworkSrc(pokemon.artwork)"
-          :generation="pokemon.generation"
-        />
-      </div>
+      <PokemonThumbnail
+        v-for="pokemon in testEntries"
+        :pageName="pageName"
+        :index="pokemon.index"
+        :src="getArtworkSrc(pokemon.artwork)"
+        :generation="pokemon.generation"
+      />
     </div>
   </div>
 </template>
@@ -82,8 +108,6 @@ const testEntries = computed<PokemonDB[]>(() => {
 }
 
 .gridContainer {
-  grid-column: 1 / 3;
-  grid-row: 2 / 3;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
   padding-inline: 2.5vw;
