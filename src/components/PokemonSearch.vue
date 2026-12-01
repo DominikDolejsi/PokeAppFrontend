@@ -3,7 +3,7 @@ import { useRouter } from "vue-router";
 import { PokemonDB } from "../api/apiTypes";
 import { getArtworkSrc } from "../utils";
 import PokemonThumbnail from "./PokemonThumbnail.vue";
-import { defineProps, onMounted, ref, onUnmounted } from "vue";
+import { onMounted, ref, onUnmounted } from "vue";
 
 const { pokemonData, pokemonEntries, pageName } = defineProps<{
   pokemonData: PokemonDB[];

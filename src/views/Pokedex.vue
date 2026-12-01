@@ -3,6 +3,7 @@ import { computed, watch } from "vue";
 import { usePokedex } from "../composables/usePokedex";
 import { useRoute, useRouter } from "vue-router";
 import PokemonList from "../components/PokemonList.vue";
+import TopBar from "../components/TopBar.vue";
 
 const { index } = defineProps<{ index: number }>();
 
@@ -35,6 +36,7 @@ watch(pokedexEntries, (newPokedexEntries) => {
 
 <template>
   <div class="container">
+    <TopBar />
     <div v-if="loading">Loading...</div>
     <PokemonList
       v-else

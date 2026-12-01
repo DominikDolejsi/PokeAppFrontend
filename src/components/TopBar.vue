@@ -30,7 +30,6 @@
   display: grid;
   grid-template-rows: auto auto auto;
   grid-template-columns: auto;
-  /*pointer-events: none;*/
 }
 
 .barContainer {
@@ -41,15 +40,14 @@
 
 .topBarBorder {
   width: 100%;
-  height: clamp(72px, 36vw, 96px);
+  height: 96px;
   background: black;
   grid-column: 1 / 2;
   grid-row: 1 / 2;
 
-  --t: clamp(12px, 6vw, 16px);
-  --r: calc(1.5 * var(--t));
-  --s: calc(2 * var(--t));
-  --slide-ratio: calc(2 * var(--s) + clamp(32px, 16vw, 64px) + 1px);
+  --r: 24px;
+  --s: 32px;
+  --slide-ratio: calc(2 * var(--s) + 50px + 1px);
   clip-path: shape(
     from 0 0,
     line to 100% 0,
@@ -65,17 +63,16 @@
 
 .topBar {
   width: calc(100% - 2px);
-  height: calc(clamp(72px, 36vw, 96px) - 2px);
+  height: calc(96px - 2px);
   align-self: center;
   justify-self: center;
   background: var(--pokedex-red);
   grid-column: 1 / 2;
   grid-row: 1 / 2;
 
-  --t: clamp(12px, 6vw, 16px);
-  --r: calc(1.5 * var(--t));
-  --s: calc(2 * var(--t));
-  --slide-ratio: calc(2 * var(--s) + clamp(32px, 16vw, 64px));
+  --r: 24px;
+  --s: 32px;
+  --slide-ratio: calc(2 * var(--s) + 50px);
   clip-path: shape(
     from 0 0,
     line to 100% 0,
@@ -96,15 +93,14 @@
   grid-column: 1 / 2;
   grid-row: 1 / 4;
   justify-self: start;
-  align-self: start;
-  padding-left: min(4vw, 12px);
-  padding-top: min(4vw, 12px);
+  align-self: center;
+  padding-left: 6px;
 }
 
 .outerCircle {
   background: white;
-  width: calc(min(64px, 20vw) + 8px);
-  height: calc(min(64px, 20vw) + 8px);
+  width: 64px;
+  height: 64px;
   grid-column: 1 / 2;
   grid-row: 1 / 2;
   align-self: center;
@@ -116,8 +112,8 @@
 
 .innerCircle {
   background: turquoise;
-  width: min(64px, 20vw);
-  height: min(64px, 20vw);
+  width: 56px;
+  height: 56px;
   grid-column: 1 / 2;
   grid-row: 1 / 2;
   align-self: center;
@@ -125,19 +121,19 @@
   z-index: 1;
   border-radius: 100%;
   border: solid black 1px;
-  box-shadow: inset #00000025 -0.25rem -0.3rem 0.1rem 0.4rem;
+  box-shadow: inset #00000025 -4px -4px 2px 8px;
 }
 
 .whiteDot {
   background: white;
-  width: min(24px, 8vw);
-  height: min(24px, 8vw);
+  width: 24px;
+  height: 24px;
   grid-column: 1 / 2;
   grid-row: 1 / 2;
   align-self: center;
   justify-self: center;
-  margin-top: -35%;
-  margin-left: -25%;
+  margin-top: -20px;
+  margin-left: -20px;
   z-index: 1;
   border-radius: 100%;
   filter: blur(4px);
@@ -151,16 +147,16 @@
   justify-content: start;
   gap: 8px;
   padding-top: 8px;
-  padding-left: clamp(64px, 32vw, 96px);
+  padding-left: 82px;
 }
 
 .miniLed > div {
   grid-row: 1 / 2;
-  width: min(16px, 4vw);
-  height: min(16px, 4vw);
+  width: 16px;
+  height: 16px;
   border-radius: 100%;
   z-index: 1;
-  box-shadow: inset #00000025 -0.1rem -0.15rem 0 0.1rem;
+  box-shadow: inset #00000025 -2px -2px 0 1px;
   border: solid black 1px;
 }
 

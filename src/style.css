@@ -194,9 +194,9 @@ h6 {
   --gendered-tr: linear-gradient(to left, var(--male-tr), var(--female-tr));
 
   /*Font sizes*/
-  --fs-xl: clamp(1.5rem, 8vw, 2.5rem);
+  --fs-xl: clamp(2rem, 10vw, 2.5rem);
   --fs-large: 1.5rem;
-  --fs-medium: clamp(1rem, 4vw, 1.25rem);
+  --fs-medium: clamp(1rem, 5vw, 1.25rem);
   --fs-small: clamp(0.75rem, 4vw, 1rem);
 }
 

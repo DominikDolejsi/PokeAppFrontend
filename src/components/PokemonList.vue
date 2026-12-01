@@ -9,7 +9,6 @@ import {
   getArtworkSrc,
 } from "../utils";
 import { TYPE_ICON_STYLE } from "../constants";
-import TopBar from "./TopBar.vue";
 import PokemonType from "./PokemonType.vue";
 import PokemonGeneration from "./PokemonGeneration.vue";
 import PokemonGender from "./PokemonGender.vue";
@@ -77,7 +76,6 @@ watch(
 </script>
 
 <template>
-  <TopBar />
   <div class="mainView" v-if="selectedPokemon">
     <div class="nameArea">
       <div class="index">{{ "#" + selectedPokemon.index }}</div>
@@ -307,6 +305,7 @@ watch(
 .types {
   display: grid;
   gap: 0.25rem;
+  justify-items: start;
 }
 
 .gender {

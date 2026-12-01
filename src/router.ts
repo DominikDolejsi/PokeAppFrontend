@@ -4,7 +4,6 @@ import {
   RouteLocationNormalizedLoadedGeneric,
 } from "vue-router";
 
-import Import from "./views/Import.vue";
 import Pokedex from "./views/Pokedex.vue";
 import NotFound from "./views/NotFound.vue";
 import PokedexSearch from "./views/PokedexSearch.vue";
@@ -26,7 +25,6 @@ const routes = [
       index: Number(route.params.index),
     }),
   },
-  { path: "/import", component: Import },
   {
     path: "/pokedex/search",
     name: "pokedexSearch",
@@ -45,7 +43,7 @@ router.afterEach((to, from) => {
     to.meta.transition = "slide-down";
   }
   if (to.name === "pokedex" && from.name === "pokedexSearch") {
-    to.meta.transition = "slide-up";
+    to.meta.transition = "slide-left";
   }
 });
 
