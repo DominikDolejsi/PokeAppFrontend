@@ -43,7 +43,6 @@ const expand = () => {
     :class="{ expanded, shrinking }"
     :style="{
       background: backgroundColor,
-      '--expanded-width': `${iconText.length}ch`,
       direction: direction === 'left' ? 'rtl' : 'ltr',
     }"
   >
@@ -78,6 +77,7 @@ const expand = () => {
   border-radius: var(--size);
   transition: max-width 400ms ease-out;
   transition-delay: 0.25s;
+  overflow: clip;
 
   &.expanded {
     grid-template-columns: auto;
@@ -87,7 +87,6 @@ const expand = () => {
 
   &.shrinking {
     grid-template-columns: auto;
-    transition-delay: 0s;
   }
 }
 
@@ -100,6 +99,7 @@ const expand = () => {
   opacity: 0;
   margin-inline: calc(clamp(32px, 15vw, 64px) + 6px);
   grid-area: stack;
+  white-space: nowrap;
 }
 
 .typeName.expanded {
