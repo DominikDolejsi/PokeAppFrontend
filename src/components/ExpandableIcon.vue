@@ -19,83 +19,87 @@ const {
 }>();
 
 const expanded = ref(false);
-let expandedId = 0;
+const shrinking = ref(false);
 
 const expand = () => {
-  const id = Math.random();
-  expandedId = id;
-  expanded.value = !expanded.value;
+  if (expanded.value || shrinking.value) return;
+  expanded.value = true;
   if (expanded.value) {
     setTimeout(() => {
-      if (expanded.value && id === expandedId) {
-        expanded.value = false;
-      }
-    }, 2000);
+      expanded.value = false;
+      shrinking.value = true;
+      setTimeout(() => {
+        shrinking.value = false;
+      }, 1000);
+    }, 1500);
   }
 };
 </script>
 
 <template>
-  <div class="container">
-    <div
-      @click="expand()"
-      class="background"
+  <div
+    @click="expand()"
+    class="background"
+    :class="{ expanded, shrinking }"
+    :style="{
+      background: backgroundColor,
+      '--expanded-width': `${iconText.length}ch`,
+      direction: direction === 'left' ? 'rtl' : 'ltr',
+    }"
+  >
+    <img
+      class="icon"
+      :src="iconSrc"
+      :alt="iconAlt"
+      :style="{
+        background: iconBackgroundColor ?? 'rgba(0, 0, 0, 0)',
+      }"
+    />
+    <p
+      class="typeName"
       :class="{ expanded }"
       :style="{
-        background: backgroundColor,
-        '--expanded-width': `${iconText.length}ch`,
+        [`margin-${direction}`]: '16px',
       }"
     >
-      <img
-        class="icon"
-        :src="iconSrc"
-        :alt="iconAlt"
-        :class="{ expanded }"
-        :style="{
-          background: iconBackgroundColor ?? 'rgba(0, 0, 0, 0)',
-          justifySelf: direction === 'right' ? 'start' : 'end',
-        }"
-      />
-      <p
-        class="typeName"
-        :class="{ expanded }"
-        :style="{ justifySelf: direction === 'right' ? 'end' : 'start' }"
-      >
-        {{ iconText }}
-      </p>
-    </div>
+      {{ iconText }}
+    </p>
   </div>
 </template>
 
 <style lang="css" scoped>
-.container {
-  display: grid;
-  user-select: none;
-}
-
 .background {
-  --size: calc(clamp(32px, 14vw, 64px) + 4px);
+  --size: calc(clamp(32px, 15vw, 64px) + 4px);
   display: grid;
-  width: var(--size);
+  grid-template-columns: var(--size);
+  grid-template-areas: "stack";
+  max-width: var(--size);
   height: var(--size);
   border-radius: var(--size);
-  transition: width 0.5s ease;
+  transition: max-width 400ms ease-out;
   transition-delay: 0.25s;
-  overflow: clip;
-}
 
-.background.expanded {
-  width: calc(64px + calc(var(--expanded-width) * 1.25) + 1rem);
-  transition-delay: 0s;
+  &.expanded {
+    grid-template-columns: auto;
+    max-width: 50vw;
+    transition-delay: 0s;
+  }
+
+  &.shrinking {
+    grid-template-columns: auto;
+    transition-delay: 0s;
+  }
 }
 
 .typeName {
   align-self: center;
-  font-size: 1.25rem;
+  font-size: var(--fs-medium);
+  font-weight: bold;
   color: black;
   transition: opacity 0.25s ease-in;
   opacity: 0;
-  margin-inline: 1rem;
+  margin-inline: calc(clamp(32px, 15vw, 64px) + 6px);
+  grid-area: stack;
 }
 
 .typeName.expanded {
@@ -104,11 +108,11 @@ const expand = () => {
 }
 
 .icon {
-  --size: clamp(32px, 14vw, 64px);
-  position: absolute;
+  --size: clamp(32px, 15vw, 64px);
   width: var(--size);
   height: var(--size);
   border-radius: var(--size);
   margin: 2px;
+  grid-area: stack;
 }
 </style>
