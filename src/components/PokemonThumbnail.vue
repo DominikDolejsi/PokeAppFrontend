@@ -1,6 +1,7 @@
 <script setup lang="ts">
-const { src, pageName, index, generation } = defineProps<{
-  src: string;
+const { srcAvif, srcPng, pageName, index, generation } = defineProps<{
+  srcPng: string;
+  srcAvif: string;
   pageName: string;
   index: number;
   generation: number;
@@ -19,7 +20,10 @@ const { src, pageName, index, generation } = defineProps<{
       class="imageLink"
       :to="{ name: pageName, params: { index: index } }"
     >
-      <img class="thumbnail" :src="src" alt="" />
+      <picture>
+        <source type="image/avif" :srcset="srcAvif" />
+        <img class="thumbnail" :src="srcPng" alt="" loading="lazy" />
+      </picture>
     </RouterLink>
   </div>
 </template>
@@ -32,6 +36,11 @@ const { src, pageName, index, generation } = defineProps<{
 
 .imageLink {
   z-index: 1;
+}
+
+.thumbnail {
+  width: 64px;
+  height: 64px;
 }
 
 .background {

@@ -1,6 +1,9 @@
 const ASSETS_URL = import.meta.env.VITE_ASSETS_URL;
 
-export const ARTWORK_URL = `${ASSETS_URL}/artwork`;
+export const ARTWORK_URL_PNG = `${ASSETS_URL}/artwork/png`;
+export const ARTWORK_URL_AVIF = `${ASSETS_URL}/artwork/avif`;
+export const THUMBNAIL_URL_PNG = `${ASSETS_URL}/thumbnail/png`;
+export const THUMBNAIL_URL_AVIF = `${ASSETS_URL}/thumbnail/avif`;
 export const TYPE_ICONS_URL = `${ASSETS_URL}/type_icons`;
 export const GENDER_ICONS_URL = `${ASSETS_URL}/gender_icons`;
 

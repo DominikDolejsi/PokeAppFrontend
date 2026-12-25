@@ -36,6 +36,17 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(),
   routes,
+  scrollBehavior: (to, from, _savedPosition) => {
+    if (to.name === "pokedexSearch" || from.name === "pokedexSearch") {
+      return new Promise((resolve, _reject) => {
+        setTimeout(() => {
+          resolve({ left: 0, top: 0, behavior: "smooth" });
+        }, 600);
+      });
+    } else {
+      return { left: 0, top: 0, behavior: "smooth" };
+    }
+  },
 });
 
 router.afterEach((to, from) => {

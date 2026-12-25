@@ -6,7 +6,8 @@ import {
   preloadImagesInRange,
   preloadArtwork,
   getSortedFormNames,
-  getArtworkSrc,
+  getArtworkPngSrc,
+  getArtworkAvifSrc,
 } from "../utils";
 import { TYPE_ICON_STYLE } from "../constants";
 import PokemonType from "./PokemonType.vue";
@@ -52,8 +53,11 @@ const prevIndex = computed<number>(
   () => circularIndex(selectedEntryIndex, -1, pokemonEntries.length) + 1,
 );
 
-const selectedPokemonArtwork = computed<string>(() => {
-  return getArtworkSrc(selectedPokemon.value?.artwork ?? "");
+const selectedPokemonArtwork = computed<{ png: string; avif: string }>(() => {
+  return {
+    png: getArtworkPngSrc(selectedPokemon.value?.artwork ?? ""),
+    avif: getArtworkAvifSrc(selectedPokemon.value?.artwork ?? ""),
+  };
 });
 const selectedPokemonAltArtwork = computed<string>(() => {
   return `Official artwork of ${selectedPokemon.value?.form ?? ""} ${selectedPokemon.value?.name}`;
@@ -106,7 +110,13 @@ watch(
     </div>
     <div class="highlight"></div>
     <div class="imageArea">
-      <img :src="selectedPokemonArtwork" :alt="selectedPokemonAltArtwork" />
+      <picture>
+          <source type="image/avif" :srcset="selectedPokemonArtwork.avif" />
+        <img
+          :src="selectedPokemonArtwork.png"
+          :alt="selectedPokemonAltArtwork"
+        />
+      </picture>
     </div>
     <div class="generation">
       <PokemonGeneration :generation="selectedPokemon.generation" />

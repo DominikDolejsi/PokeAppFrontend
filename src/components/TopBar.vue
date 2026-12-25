@@ -47,7 +47,7 @@
 
   --r: 24px;
   --s: 32px;
-  --slide-ratio: calc(2 * var(--s) + 50px + 1px);
+  --slide-ratio: calc(2 * var(--s) + 50px + 2px);
   clip-path: shape(
     from 0 0,
     line to 100% 0,

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from "vue-router";
 import { PokemonDB } from "../api/apiTypes";
-import { getArtworkSrc } from "../utils";
+import { getThumbnailAvifSrc, getThumbnailPngSrc } from "../utils";
 import PokemonThumbnail from "./PokemonThumbnail.vue";
 import { onMounted, ref, onUnmounted } from "vue";
 
@@ -63,7 +63,8 @@ const onScroll = (event: any) => {
         v-for="pokemon in testEntries"
         :pageName="pageName"
         :index="pokemon.index"
-        :src="getArtworkSrc(pokemon.artwork)"
+        :srcPng="getThumbnailPngSrc(pokemon.artwork)"
+        :srcAvif="getThumbnailAvifSrc(pokemon.artwork)"
         :generation="pokemon.generation"
       />
     </div>

@@ -11,15 +11,21 @@
 <style lang="css">
 .slide-down-enter-active {
   z-index: 2;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: clip;
+  transition: transform 500ms ease-in;
 }
 
-.slide-down-enter-active,
 .slide-down-leave-active {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  transition: transform 1s ease;
+  transition: transform 500ms ease-in;
 }
 
 .slide-down-enter-from {

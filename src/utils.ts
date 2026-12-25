@@ -1,36 +1,69 @@
 import { PokemonDB } from "./api/apiTypes.ts";
 import {
-  ARTWORK_URL,
+  ARTWORK_URL_AVIF,
+  ARTWORK_URL_PNG,
   GENDER_ICONS_URL,
   GENDER_TO_STRING,
   POKEMON_TYPE,
+  THUMBNAIL_URL_AVIF,
+  THUMBNAIL_URL_PNG,
   TYPE_ICONS_URL,
 } from "./constants.ts";
 import { PokemonType, TypeIconStyle } from "./types.ts";
 
-export const preloadImage = (src: string) => {
+export const preloadImage = (sources: { png: string; avif?: string }) => {
+  const picture = document.createElement("picture");
+
+  const sourceAvif = document.createElement("source");
+  sourceAvif.srcset = sources.avif ?? "";
+  sourceAvif.type = "image/avif";
+
+  const sourcePng = document.createElement("source");
+  sourcePng.srcset = sources.png;
+  sourcePng.type = "image/png";
+
   const img = new Image();
-  img.src = src;
+
+  picture.append(sourceAvif, sourcePng, img);
+
+  picture.style.position = "absolute";
+  picture.style.visibility = "hidden";
+
+  document.body.append(picture);
+
+  img.onload = () => picture.remove();
+  img.onerror = () => picture.remove();
 };
 
 export const preloadArtwork = (fileName: string) => {
-  preloadImage(getArtworkSrc(fileName));
+  const png = getArtworkPngSrc(fileName);
+  const avif = getArtworkAvifSrc(fileName);
+  preloadImage({ png, avif });
 };
 
 export const preloadTypeIcons = (iconStyle: TypeIconStyle) => {
   for (const type in POKEMON_TYPE) {
-    preloadImage(getTypeIconSrc(type, iconStyle));
+    preloadImage({ png: getTypeIconSrc(type, iconStyle) });
   }
 };
 
 export const preloadGenderIcons = (white: boolean) => {
   for (const gender of Object.values(GENDER_TO_STRING)) {
-    preloadImage(getGenderIconSrc(gender, white));
+    preloadImage({ png: getGenderIconSrc(gender, white) });
   }
 };
 
-export const getArtworkSrc = (fileName: string) => {
-  return `${ARTWORK_URL}/${fileName}.png`;
+export const getArtworkPngSrc = (fileName: string) => {
+  return `${ARTWORK_URL_PNG}/${fileName}.png`;
+};
+export const getArtworkAvifSrc = (fileName: string) => {
+  return `${ARTWORK_URL_AVIF}/${fileName}.avif`;
+};
+export const getThumbnailPngSrc = (fileName: string) => {
+  return `${THUMBNAIL_URL_PNG}/${fileName}.png`;
+};
+export const getThumbnailAvifSrc = (fileName: string) => {
+  return `${THUMBNAIL_URL_AVIF}/${fileName}.avif`;
 };
 
 export const getTypeIconSrc = (
@@ -56,18 +89,19 @@ export const preloadImagesInRange = (
     preloadArtwork(pokemon.artwork);
   };
 
-  const indexStepSum = currentIndex + preloadStep;
-  const upperLimit = indexStepSum > pokemonData.length
-    ? pokemonData.length
-    : indexStepSum;
-  const upperReminder = indexStepSum % pokemonData.length;
-  const indexStepSubtraction = currentIndex - preloadStep;
-  const lowerLimit = indexStepSubtraction < 0 ? 0 : indexStepSubtraction;
-  const lowerReminder = indexStepSubtraction + pokemonData.length;
+  const upperLimit = pokemonData.length;
+  const lowerLimit = 0;
+  const upperStep = currentIndex + preloadStep;
+  const lowerStep = currentIndex - preloadStep;
 
-  pokemonData.slice(lowerLimit, upperLimit).forEach(preloadCallback);
-  pokemonData.slice(0, upperReminder).forEach(preloadCallback);
-  pokemonData.slice(lowerReminder, pokemonData.length).forEach(preloadCallback);
+  const sliceEnd = upperStep > upperLimit ? upperLimit : upperStep;
+  const upperReminder = upperStep - upperLimit > 0 ? upperStep - upperLimit : 0;
+  const sliceStart = lowerStep > lowerLimit ? lowerStep : lowerLimit;
+  const lowerReminder = lowerStep + upperLimit > 0 ? lowerStep + upperLimit : 0;
+
+  pokemonData.slice(sliceStart, sliceEnd).forEach(preloadCallback);
+  pokemonData.slice(lowerLimit, upperReminder).forEach(preloadCallback);
+  pokemonData.slice(lowerReminder, upperLimit).forEach(preloadCallback);
 };
 
 export const circularIndex = (
